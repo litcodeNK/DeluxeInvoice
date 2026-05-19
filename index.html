@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deluxe Import N Export LLC — Invoice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ── TOP NAV ── -->
+    <header class="top-nav">
+      <div class="brand">
+        <img src="logo.png" alt="Deluxe Import N Export" class="nav-logo" />
+        <div>
+          <div class="brand-name">DELUXE IMPORT N EXPORT</div>
+          <div class="brand-sub">Transatlantic Vehicle Shipping · North America ↔ Africa</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-outline" onclick="window.print()">⬇ Export PDF</button>
+        <button class="btn-primary" onclick="generateInvoice()">✦ Generate Invoice</button>
+      </div>
+    </header>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="main-content">
+
+      <!-- ════════════════════════════════════
+           INVOICE DOCUMENT (print target)
+           ════════════════════════════════════ -->
+      <div class="invoice-document" id="invoice">
+
+        <!-- ── INVOICE HEADER ── -->
+        <div class="inv-header">
+          <!-- Left: Company info (fixed) -->
+          <div class="company-block">
+            <div class="logo-box">
+              <img src="logo.png" alt="Deluxe Import N Export Logo" />
+            </div>
+            <div class="company-info">
+              <div class="company-info-name">Deluxe Import N Export LLC</div>
+              <div class="company-info-line">7800 Xylon Ave North</div>
+              <div class="company-info-line">Brooklyn Park, MN 55433</div>
+              <div class="company-info-line">+1 (763) 703-9495</div>
+              <div class="company-info-line">info@deluxeimportnexport.com</div>
+              <div class="company-info-line">www.deluxeimportnexport.com</div>
+            </div>
+          </div>
+
+          <!-- Right: INVOICE title + meta -->
+          <div class="inv-title-block">
+            <div class="inv-title-word">INVOICE</div>
+            <div class="inv-meta-grid">
+              <label>DATE</label>
+              <input type="date" class="meta-input" id="invDate" value="2026-05-19" />
+              <label>INVOICE #</label>
+              <input type="text" class="meta-input" id="invNumber" placeholder="INV-001" value="INV-882" />
+              <label>CUSTOMER ID</label>
+              <input type="text" class="meta-input" id="custId" placeholder="CID-000" value="CID-4112" />
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ── BILL TO / SHIP TO ── -->
+        <div class="address-row">
+          <div class="address-card">
+            <div class="card-section-label">
+              <span class="section-icon">👤</span> BILL TO
+            </div>
+            <input class="field-lined" type="text" placeholder="Recipient Name" />
+            <input class="field-lined" type="text" placeholder="Company Name" />
+            <input class="field-lined" type="text" placeholder="Street Address" />
+            <input class="field-lined" type="text" placeholder="City, ST  ZIP" />
+            <input class="field-lined" type="text" placeholder="Phone" />
+          </div>
+          <div class="address-card">
+            <div class="card-section-label">
+              <span class="section-icon">🚗</span> DELIVER TO (AFRICA)
+            </div>
+            <input class="field-lined" type="text" placeholder="Recipient Name" />
+            <input class="field-lined" type="text" placeholder="Company / Agent Name" />
+            <input class="field-lined" type="text" placeholder="Delivery Address" />
+            <input class="field-lined" type="text" placeholder="City, Country" />
+            <input class="field-lined" type="text" placeholder="Destination Port (e.g. Tema, Apapa, Abidjan)" />
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ── ORDER INFO ROW ── -->
+        <div class="order-info-card">
+          <div class="order-info-grid">
+            <div class="order-info-cell">
+              <label>AGENT / REP</label>
+              <input type="text" class="order-input" placeholder="—" />
+            </div>
+            <div class="order-info-cell">
+              <label>P.O. #</label>
+              <input type="text" class="order-input" placeholder="—" />
+            </div>
+            <div class="order-info-cell">
+              <label>SHIP DATE</label>
+              <input type="date" class="order-input" />
+            </div>
+            <div class="order-info-cell">
+              <label>SHIP VIA</label>
+              <input type="text" class="order-input" placeholder="Ocean Freight" />
+            </div>
+            <div class="order-info-cell">
+              <label>ORIGIN PORT</label>
+              <input type="text" class="order-input" placeholder="Baltimore / NJ" />
+            </div>
+            <div class="order-info-cell">
+              <label>TERMS</label>
+              <input type="text" class="order-input" placeholder="Net 30" />
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ── LINE ITEMS ── -->
+        <div class="section-header">
+          <span class="section-icon">🚗</span>
+          <span>VEHICLES &amp; SERVICES</span>
+          <button class="btn-add-item" onclick="addLineItem()">+ ADD ITEM</button>
+        </div>
+
+        <div class="line-items-wrap">
+          <table class="line-items-table" id="lineItemsTable">
+            <thead>
+              <tr>
+                <th class="col-item">ITEM #</th>
+                <th class="col-desc">DESCRIPTION</th>
+                <th class="col-qty">QTY</th>
+                <th class="col-price">UNIT PRICE</th>
+                <th class="col-total">TOTAL</th>
+                <th class="col-del"></th>
+              </tr>
+            </thead>
+            <tbody id="lineItemsBody">
+              <!-- rows injected by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ── ADDITIONAL CHARGES ── -->
+        <div class="section-header">
+          <span class="section-icon">⊞</span>
+          <span>ADDITIONAL CHARGES</span>
+        </div>
+
+        <div class="charges-card">
+          <div class="charge-toggle-row">
+            <label class="toggle-label">
+              <span class="toggle-wrap">
+                <input type="checkbox" class="toggle-cb" id="chk-customs" onchange="recalc()" />
+                <span class="toggle-slider"></span>
+              </span>
+              Customs Clearance &amp; Documentation
+            </label>
+            <input type="number" class="charge-amount-input" id="amt-customs" placeholder="0.00" oninput="recalc()" />
+          </div>
+          <div class="charge-toggle-row">
+            <label class="toggle-label">
+              <span class="toggle-wrap">
+                <input type="checkbox" class="toggle-cb" id="chk-liftgate" onchange="recalc()" />
+                <span class="toggle-slider"></span>
+              </span>
+              Door-to-Door Delivery in Africa
+            </label>
+            <input type="number" class="charge-amount-input" id="amt-liftgate" placeholder="0.00" oninput="recalc()" />
+          </div>
+          <div class="charge-toggle-row">
+            <label class="toggle-label">
+              <span class="toggle-wrap">
+                <input type="checkbox" class="toggle-cb" id="chk-priority" onchange="recalc()" />
+                <span class="toggle-slider"></span>
+              </span>
+              Full Marine Insurance Coverage
+            </label>
+            <input type="number" class="charge-amount-input" id="amt-priority" placeholder="0.00" oninput="recalc()" />
+          </div>
+          <div class="charge-toggle-row">
+            <label class="toggle-label">
+              <span class="toggle-wrap">
+                <input type="checkbox" class="toggle-cb" id="chk-sh" onchange="recalc()" />
+                <span class="toggle-slider"></span>
+              </span>
+              Port Handling &amp; Container Fees
+            </label>
+            <input type="number" class="charge-amount-input" id="amt-sh" placeholder="0.00" oninput="recalc()" />
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ── TOTALS BLOCK ── -->
+        <div class="totals-section">
+          <!-- Left: Comments -->
+          <div class="comments-block">
+            <div class="card-section-label"><span class="section-icon">💬</span> COMMENTS &amp; INSTRUCTIONS</div>
+            <textarea class="comments-area" placeholder="Other comments or special instructions...&#10;&#10;• Total payment due in 30 days&#10;• Please include the invoice number on your check"></textarea>
+          </div>
+
+          <!-- Right: Totals -->
+          <div class="totals-card">
+            <div class="totals-row">
+              <span>SUBTOTAL</span>
+              <span id="subtotalDisplay">$0.00</span>
+            </div>
+            <div class="totals-row tax-row">
+              <span>
+                TAX RATE
+                <input type="number" class="tax-rate-input" id="taxRate" value="5" min="0" max="100" step="0.001" oninput="recalc()" />%
+              </span>
+              <span id="taxDisplay">$0.00</span>
+            </div>
+            <div class="totals-row">
+              <span>S &amp; H</span>
+              <span id="shDisplay">$0.00</span>
+            </div>
+            <div class="totals-row">
+              <span>OTHER</span>
+              <span id="otherDisplay">$0.00</span>
+            </div>
+            <div class="totals-divider"></div>
+            <div class="totals-row grand-total-row">
+              <span>GRAND TOTAL</span>
+              <span id="grandTotalDisplay">$0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ── FOOTER ── -->
+        <div class="inv-footer">
+          <div class="footer-line">
+            Make all checks / wire transfers payable to
+            <input type="text" class="footer-input footer-input-wide" value="Deluxe Import N Export LLC" />
+          </div>
+          <div class="footer-line">
+            Questions about this invoice? Contact us at
+            <input type="text" class="footer-input footer-input-wide" value="+1 (763) 703-9495  ·  info@deluxeimportnexport.com" />
+          </div>
+          <div class="footer-address">
+            7800 Xylon Ave North, Brooklyn Park, MN 55433  ·  www.deluxeimportnexport.com
+          </div>
+          <div class="footer-thanks">Thank You For Your Business!</div>
+        </div>
+
+      </div><!-- /invoice-document -->
+
+      <!-- ── ACTION BAR (below invoice) ── -->
+      <div class="action-bar">
+        <button class="btn-primary btn-xl" onclick="generateInvoice()">✦ GENERATE INVOICE</button>
+        <button class="btn-outline btn-xl" onclick="saveTemplate()">☆ SAVE AS TEMPLATE</button>
+        <button class="btn-ghost btn-xl" onclick="clearInvoice()">✕ CLEAR</button>
+      </div>
+
+    </main>
+
+    <!-- ── TOAST ── -->
+    <div class="toast" id="toast"></div>
+
+  </div><!-- /app-shell -->
+
+  <script src="app.js"></script>
+</body>
+</html>
